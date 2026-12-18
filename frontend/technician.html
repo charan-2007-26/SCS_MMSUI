@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technician | SCS_MMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">S</span><div><strong>SCS<span>MMS</span></strong><small>Technician Portal</small></div></div>
+      <div class="nav-label">Maintenance</div>
+      <nav><button class="nav-link active" data-section="dashboard"><i>⌂</i><span>Dashboard</span></button><button class="nav-link" data-section="tasks"><i>◎</i><span>Assigned Tasks</span></button><button class="nav-link" data-section="progress"><i>↻</i><span>Update Progress</span></button><button class="nav-link" data-section="history"><i>▤</i><span>Maintenance History</span></button><button class="nav-link" data-section="profile"><i>⚙</i><span>Profile</span></button></nav>
+      <div class="sidebar-footer"><div class="mini-avatar" id="sidebar-avatar">T</div><div><strong id="sidebar-name">Technician</strong><small>Maintenance team</small></div><button data-logout aria-label="Sign out">↪</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="menu-btn" aria-label="Toggle navigation">☰</button><div><small id="page-kicker">Maintenance workspace</small><h1 id="page-title">Technician Dashboard</h1></div><div class="topbar-actions"><button class="icon-button" aria-label="Notifications">♢<span></span></button><div class="avatar" id="user-name">T</div></div></header>
+
+      <section id="dashboard" class="page-section active"><div class="welcome-row"><div><h2>Ready to get to work, <span id="welcome-name">Technician</span>?</h2><p>Review your assignments and keep request progress up to date.</p></div><button class="btn primary" data-section-link="tasks">View Assigned Tasks →</button></div><div class="stats-grid dashboard-stats"><article class="stat-card"><div class="stat-icon blue">◎</div><div><span>Assigned</span><strong id="tech-assigned">0</strong><small>Current assignments</small></div></article><article class="stat-card"><div class="stat-icon amber">◷</div><div><span>In Progress</span><strong id="tech-progress">0</strong><small>Active repairs</small></div></article><article class="stat-card"><div class="stat-icon green">✓</div><div><span>Resolved</span><strong id="tech-resolved">0</strong><small>Completed tasks</small></div></article></div><article class="panel"><div class="panel-head"><div><h2>Priority Tasks</h2><p>Your most urgent assigned requests</p></div></div><div class="table-wrap"><table><thead><tr><th>Request</th><th>Asset</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody id="priority-task-table"></tbody></table></div></article></section>
+
+      <section id="tasks" class="page-section"><article class="panel"><div class="panel-head"><div><h2>Assigned Tasks</h2><p>Review request details and begin maintenance</p></div><button class="btn secondary" id="refresh-tasks">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Request</th><th>Asset</th><th>Requester</th><th>Priority</th><th>Status</th><th>Created</th><th>Action</th></tr></thead><tbody id="task-table"></tbody></table></div></article></section>
+      <section id="progress" class="page-section"><article class="panel narrow"><div class="panel-head"><div><h2>Update Maintenance Progress</h2><p>Add status, repair details and work notes</p></div></div><form id="task-form" class="stacked-form"><label>Assigned request<select name="requestId" required></select></label><label>Status<select name="status"><option>ASSIGNED</option><option>IN_PROGRESS</option><option>ON_HOLD</option><option>RESOLVED</option><option>CLOSED</option></select></label><label>Repair description<textarea name="notes" rows="6" required placeholder="Document the repair, parts used and next steps..."></textarea></label><button class="btn primary" type="submit">Save Progress</button><p id="task-message" class="form-message"></p></form></article></section>
+      <section id="history" class="page-section"><article class="panel"><div class="panel-head"><div><h2>Maintenance History</h2><p>Updates and repairs you have documented</p></div></div><div id="tech-history" class="timeline"></div></article></section>
+      <section id="profile" class="page-section"><article class="panel narrow"><div class="panel-head"><div><h2>Profile</h2><p>Manage your technician account details</p></div></div><form id="profile-form" class="stacked-form"><div class="form-grid"><label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone"></label><label>Department<select name="departmentId"></select></label></div><button class="btn primary" type="submit">Save Changes</button><p id="profile-message" class="form-message"></p></form></article></section>
+    </main>
+  </div>
+  <div id="task-modal" class="modal" aria-hidden="true"><div class="modal-card wide"><button class="modal-close" aria-label="Close">×</button><h2>Task Details</h2><div id="task-detail"></div></div></div>
+  <script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/technician.js"></script>
+</body>
+</html>

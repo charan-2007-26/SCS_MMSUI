@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Portal | SCS_MMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">S</span><div><strong>SCS<span>MMS</span></strong><small>Campus Services</small></div></div>
+      <div class="nav-label">My workspace</div>
+      <nav>
+        <button class="nav-link active" data-section="dashboard"><i>⌂</i><span>Dashboard</span></button>
+        <button class="nav-link" data-section="request"><i>＋</i><span>Create Request</span></button>
+        <button class="nav-link" data-section="my-requests"><i>◎</i><span>My Requests</span></button>
+        <button class="nav-link" data-section="history"><i>↻</i><span>Maintenance History</span></button>
+        <button class="nav-link" data-section="profile"><i>⚙</i><span>Profile</span></button>
+      </nav>
+      <div class="sidebar-footer"><div class="mini-avatar" id="sidebar-avatar">U</div><div><strong id="sidebar-name">Campus User</strong><small>Student / Faculty</small></div><button data-logout aria-label="Sign out">↪</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="menu-btn" aria-label="Toggle navigation">☰</button><div><small id="page-kicker">Campus services</small><h1 id="page-title">Dashboard</h1></div><div class="topbar-actions"><button class="icon-button" aria-label="Notifications">♢<span></span></button><div class="avatar" id="user-name">U</div></div></header>
+
+      <section id="dashboard" class="page-section active">
+        <div class="welcome-row"><div><h2>Welcome back, <span id="welcome-name">Campus User</span></h2><p>Submit issues and keep track of every maintenance request.</p></div><button class="btn primary" data-section-link="request">+ New Request</button></div>
+        <div class="stats-grid dashboard-stats">
+          <article class="stat-card"><div class="stat-icon blue">◎</div><div><span>Total Requests</span><strong id="user-total">0</strong><small>All submissions</small></div></article>
+          <article class="stat-card"><div class="stat-icon amber">◷</div><div><span>In Progress</span><strong id="user-progress">0</strong><small>Active requests</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><div><span>Resolved</span><strong id="user-resolved">0</strong><small>Completed requests</small></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h2>Recent Requests</h2><p>Your latest maintenance activity</p></div><button class="text-button" data-section-link="my-requests">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Request</th><th>Asset</th><th>Priority</th><th>Status</th><th>Technician</th></tr></thead><tbody id="user-recent-table"></tbody></table></div></article>
+      </section>
+
+      <section id="request" class="page-section"><div class="form-page"><article class="panel narrow"><div class="panel-head"><div><h2>Create Maintenance Request</h2><p>Tell us what needs attention on campus.</p></div></div><form id="request-form" class="stacked-form"><label>Issue title<input name="title" required maxlength="150" placeholder="e.g. Classroom projector not working"></label><label>Active asset<select name="assetId" required></select></label><label>Priority<select name="priority"><option>LOW</option><option selected>MEDIUM</option><option>HIGH</option><option>URGENT</option></select></label><label>Issue description<textarea name="description" rows="6" required placeholder="Describe the issue, location and any useful details..."></textarea></label><button class="btn primary" type="submit">Submit Request <span>→</span></button><p id="request-message" class="form-message"></p></form></article><aside class="help-card"><span>i</span><h3>Before you submit</h3><p>Choose the exact asset and include the room or location in your description. This helps our technicians respond faster.</p></aside></div></section>
+
+      <section id="my-requests" class="page-section"><article class="panel"><div class="panel-head"><div><h2>My Requests</h2><p>Track status, assignment and progress</p></div><button class="btn secondary" id="refresh-requests">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Request</th><th>Asset</th><th>Priority</th><th>Status</th><th>Technician</th><th>Created</th><th>Details</th></tr></thead><tbody id="my-request-table"></tbody></table></div></article></section>
+      <section id="history" class="page-section"><article class="panel"><div class="panel-head"><div><h2>Maintenance History</h2><p>Previous updates for your requests</p></div></div><div id="history-list" class="timeline"></div></article></section>
+      <section id="profile" class="page-section"><article class="panel narrow"><div class="panel-head"><div><h2>Profile</h2><p>Manage your campus account details</p></div></div><form id="profile-form" class="stacked-form"><div class="form-grid"><label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone"></label><label>Department<select name="departmentId"></select></label></div><button class="btn primary" type="submit">Save Changes</button><p id="profile-message" class="form-message"></p></form></article></section>
+    </main>
+  </div>
+  <div id="history-modal" class="modal" aria-hidden="true"><div class="modal-card wide"><button class="modal-close" aria-label="Close">×</button><h2>Request Details & Updates</h2><div id="history-content"></div></div></div>
+  <script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/user.js"></script>
+</body>
+</html>

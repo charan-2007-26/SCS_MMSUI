@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to SCS_MMS to manage campus service and maintenance requests.">
+  <title>SCS_MMS | Campus Services</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+  <div class="auth-orb auth-orb-one" aria-hidden="true"></div>
+  <div class="auth-orb auth-orb-two" aria-hidden="true"></div>
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-mark" aria-hidden="true">SCS</div>
+      <p class="eyebrow">Campus operations, simplified</p>
+      <h1>One place for every campus service.</h1>
+      <p class="brand-copy">Report issues, follow repairs, and keep your campus running smoothly.</p>
+      <ul class="feature-list">
+        <li><span aria-hidden="true">✓</span>Submit requests in minutes</li>
+        <li><span aria-hidden="true">✓</span>Track progress in real time</li>
+        <li><span aria-hidden="true">✓</span>Access role-based dashboards</li>
+      </ul>
+    </section>
+    <section class="auth-card" aria-labelledby="auth-heading">
+      <div class="auth-card-top">
+        <div class="mobile-brand" aria-hidden="true">SCS</div>
+        <p class="auth-kicker">SCS_MMS portal</p>
+        <h2 id="auth-heading">Welcome back</h2>
+        <p id="auth-subtitle">Sign in to continue to your dashboard.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Account access">
+        <button class="tab active" id="login-tab" data-tab="login" role="tab" aria-selected="true" aria-controls="login-form">Sign In</button>
+        <button class="tab" id="register-tab" data-tab="register" role="tab" aria-selected="false" aria-controls="register-form" tabindex="-1">Register</button>
+      </div>
+      <form id="login-form" class="auth-form active" role="tabpanel" aria-labelledby="login-tab">
+        <label for="login-email">Email address
+          <input id="login-email" type="email" name="email" required autocomplete="email" placeholder="you@campus.edu">
+        </label>
+        <label for="login-password">Password
+          <span class="password-field">
+            <input id="login-password" type="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+            <button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Show password">Show</button>
+          </span>
+        </label>
+        <button class="btn primary full auth-submit" type="submit">
+          <span>Sign In</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p id="login-message" class="form-message" role="alert" aria-live="polite"></p>
+      </form>
+      <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="register-tab" hidden>
+        <div class="form-grid">
+          <label>Full name<input name="name" required autocomplete="name" placeholder="Your full name"></label>
+          <label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@campus.edu"></label>
+          <label>Password
+            <span class="password-field">
+              <input type="password" name="password" minlength="4" required autocomplete="new-password" placeholder="At least 4 characters">
+              <button type="button" class="password-toggle" data-password-toggle="register-password" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <label>Phone<input name="phone" autocomplete="tel" placeholder="Optional"></label>
+          <label>Role<select name="role"><option value="STUDENT">Student</option><option value="FACULTY">Faculty</option></select></label>
+          <label>Department<select name="departmentId" required><option value="">Loading departments...</option></select></label>
+        </div>
+        <button class="btn primary full auth-submit" type="submit">
+          <span>Create Account</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p id="register-message" class="form-message" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script>
+    const tabs = [...document.querySelectorAll('.tab')];
+    const forms = [...document.querySelectorAll('.auth-form')];
+    const authHeading = document.getElementById('auth-heading');
+    const authSubtitle = document.getElementById('auth-subtitle');
+
+    function activateTab(tab, moveFocus = false) {
+      const selected = tab.dataset.tab;
+      tabs.forEach(item => {
+        const active = item === tab;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-selected', active);
+        item.tabIndex = active ? 0 : -1;
+      });
+      forms.forEach(form => {
+        const active = form.id === `${selected}-form`;
+        form.classList.toggle('active', active);
+        form.hidden = !active;
+      });
+      authHeading.textContent = selected === 'login' ? 'Welcome back' : 'Create your account';
+      authSubtitle.textContent = selected === 'login'
+        ? 'Sign in to continue to your dashboard.'
+        : 'Join SCS_MMS as a student or faculty member.';
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[(index + direction + tabs.length) % tabs.length];
+        activateTab(next, true);
+      });
+    });
+
+    document.querySelectorAll('[data-password-toggle]').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const input = toggle.closest('.password-field').querySelector('input');
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        toggle.textContent = showing ? 'Show' : 'Hide';
+        toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      });
+    });
+
+    async function loadDepartments() {
+      try {
+        const departments = await API.get('/departments');
+        const select = document.querySelector('[name="departmentId"]');
+        select.innerHTML = '<option value="">Choose your department</option>' +
+          departments.map(d => `<option value="${d.departmentId}">${d.departmentName}</option>`).join('');
+      } catch (error) {
+        const select = document.querySelector('[name="departmentId"]');
+        select.innerHTML = '<option value="">Unable to load departments</option>';
+        select.disabled = true;
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const message = document.getElementById('login-message');
+      const submit = event.currentTarget.querySelector('[type="submit"]');
+      submit.disabled = true;
+      submit.classList.add('loading');
+      submit.querySelector('span').textContent = 'Signing in...';
+      message.textContent = '';
+      message.className = 'form-message';
+      const data = Object.fromEntries(new FormData(event.target));
+      try {
+        const users = await API.get('/users');
+        const user = users.find(item => item.email === data.email && item.password === data.password);
+        if (!user) throw new Error('Invalid email or password');
+        const role = String(user.role || '').toUpperCase();
+        localStorage.setItem('token', `campus-${user.userId}`);
+        localStorage.setItem('userId', user.userId);
+        localStorage.setItem('name', user.name || '');
+        localStorage.setItem('role', role);
+        location.href = role === 'ADMIN' ? 'admin.html' :
+          role === 'TECHNICIAN' ? 'technician.html' : 'user.html';
+      } catch (error) {
+        message.textContent = error.message || 'Unable to sign in';
+        message.className = 'form-message error';
+      } finally {
+        submit.disabled = false;
+        submit.classList.remove('loading');
+        submit.querySelector('span').textContent = 'Sign In';
+      }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const message = document.getElementById('register-message');
+      const submit = event.currentTarget.querySelector('[type="submit"]');
+      submit.disabled = true;
+      submit.classList.add('loading');
+      submit.querySelector('span').textContent = 'Creating account...';
+      message.textContent = '';
+      message.className = 'form-message';
+      const data = Object.fromEntries(new FormData(event.target));
+      try {
+        await API.post('/users', {
+          name: data.name,
+          email: data.email,
+          password: data.password,
+          phone: data.phone,
+          role: data.role,
+          department: { departmentId: Number(data.departmentId) }
+        });
+        message.textContent = 'Account created successfully. You can sign in now.';
+        message.className = 'form-message success';
+        event.target.reset();
+      } catch (error) {
+        message.textContent = error.message || 'Unable to create account';
+        message.className = 'form-message error';
+      } finally {
+        submit.disabled = false;
+        submit.classList.remove('loading');
+        submit.querySelector('span').textContent = 'Create Account';
+      }
+    });
+
+    loadDepartments();
+  </script>
+</body>
+</html>

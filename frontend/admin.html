@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | SCS_MMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">S</span><div><strong>SCS<span>MMS</span></strong><small>Campus Operations</small></div></div>
+      <div class="nav-label">Workspace</div>
+      <nav>
+        <button class="nav-link active" data-section="overview"><i>⌂</i><span>Dashboard</span></button>
+        <button class="nav-link" data-section="users"><i>♙</i><span>User Management</span></button>
+        <button class="nav-link" data-section="departments"><i>▦</i><span>Departments</span></button>
+        <button class="nav-link" data-section="assets"><i>▣</i><span>Assets</span></button>
+        <button class="nav-link" data-section="requests"><i>◎</i><span>Service Requests</span></button>
+        <button class="nav-link" data-section="technicians"><i>♟</i><span>Technicians</span></button>
+        <button class="nav-link" data-section="maintenance"><i>↻</i><span>Maintenance History</span></button>
+        <button class="nav-link" data-section="profile"><i>⚙</i><span>Profile & Settings</span></button>
+      </nav>
+      <div class="sidebar-footer"><div class="mini-avatar" id="sidebar-avatar">A</div><div><strong id="sidebar-name">Administrator</strong><small>Admin account</small></div><button data-logout aria-label="Sign out">↪</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" aria-label="Toggle navigation">☰</button>
+        <div><small id="page-kicker">Operations overview</small><h1 id="page-title">Dashboard Overview</h1></div>
+        <div class="topbar-actions"><button class="icon-button" aria-label="Notifications">♢<span></span></button><div class="avatar" id="user-name">A</div></div>
+      </header>
+
+      <section id="overview" class="page-section active">
+        <div class="welcome-row"><div><h2>Good morning, <span id="welcome-name">Admin</span></h2><p>Here’s what is happening across your campus today.</p></div><button class="btn primary" data-section-link="requests">Review Requests <span>→</span></button></div>
+        <div class="stats-grid dashboard-stats">
+          <article class="stat-card"><div class="stat-icon blue">♙</div><div><span>Total Users</span><strong id="stat-users">0</strong><small>Campus accounts</small></div></article>
+          <article class="stat-card"><div class="stat-icon violet">▦</div><div><span>Total Departments</span><strong id="stat-departments">0</strong><small>Active departments</small></div></article>
+          <article class="stat-card"><div class="stat-icon cyan">▣</div><div><span>Total Assets</span><strong id="stat-assets">0</strong><small>Registered assets</small></div></article>
+          <article class="stat-card"><div class="stat-icon amber">◎</div><div><span>Pending Requests</span><strong id="stat-open">0</strong><small>Awaiting resolution</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><div><span>Resolved Requests</span><strong id="stat-resolved">0</strong><small>Completed requests</small></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><h2>Requests by Status</h2><p>Current request distribution</p></div></div><div id="status-chart" class="bar-chart"></div></article>
+          <article class="panel chart-panel"><div class="panel-head"><div><h2>Requests by Priority</h2><p>Urgency breakdown</p></div></div><div id="priority-chart" class="priority-chart"></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h2>Recent Maintenance Requests</h2><p>Latest campus service activity</p></div><button class="text-button" data-section-link="requests">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Request</th><th>Requester</th><th>Priority</th><th>Status</th><th>Technician</th></tr></thead><tbody id="recent-requests"></tbody></table></div></article>
+      </section>
+
+      <section id="users" class="page-section"><article class="panel"><div class="panel-head"><div><h2>User Management</h2><p>Create and manage campus accounts</p></div><button class="btn primary" data-add="user">+ Add User</button></div><div class="table-toolbar"><input id="user-search" type="search" placeholder="Search users..."><select id="role-filter"><option value="">All roles</option><option>ADMIN</option><option>STUDENT</option><option>FACULTY</option><option>TECHNICIAN</option></select></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Actions</th></tr></thead><tbody id="user-table"></tbody></table></div></article></section>
+      <section id="departments" class="page-section"><article class="panel"><div class="panel-head"><div><h2>Department Management</h2><p>Organize campus buildings and teams</p></div><button class="btn primary" data-add="department">+ Add Department</button></div><div class="table-wrap"><table><thead><tr><th>Department</th><th>Building</th><th>Floor</th><th>Actions</th></tr></thead><tbody id="department-table"></tbody></table></div></article></section>
+      <section id="assets" class="page-section"><article class="panel"><div class="panel-head"><div><h2>Asset Management</h2><p>Track equipment and facility resources</p></div><button class="btn primary" data-add="asset">+ Add Asset</button></div><div class="table-wrap"><table><thead><tr><th>Asset</th><th>Code</th><th>Type</th><th>Department</th><th>Status</th><th>Actions</th></tr></thead><tbody id="asset-table"></tbody></table></div></article></section>
+      <section id="requests" class="page-section"><article class="panel"><div class="panel-head"><div><h2>Service Request Management</h2><p>Assign technicians and monitor progress</p></div></div><div class="table-wrap"><table><thead><tr><th>Request</th><th>Requester</th><th>Asset</th><th>Priority</th><th>Status</th><th>Technician</th><th>Assign</th></tr></thead><tbody id="request-table"></tbody></table></div></article></section>
+      <section id="technicians" class="page-section"><article class="panel"><div class="panel-head"><div><h2>Technician Management</h2><p>Review availability and assigned workload</p></div></div><div id="technician-grid" class="card-grid"></div></article></section>
+      <section id="maintenance" class="page-section"><article class="panel"><div class="panel-head"><div><h2>Maintenance History</h2><p>Completed and active repair records</p></div></div><div class="table-wrap"><table><thead><tr><th>Request</th><th>Asset</th><th>Technician</th><th>Update</th><th>Date</th></tr></thead><tbody id="maintenance-table"></tbody></table></div></article></section>
+      <section id="profile" class="page-section"><div class="profile-layout"><article class="panel"><div class="panel-head"><div><h2>Profile & Settings</h2><p>Manage your administrator profile</p></div></div><form id="profile-form" class="stacked-form"><div class="form-grid"><label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Phone<input name="phone"></label><label>Department<select name="departmentId"></select></label></div><button class="btn primary" type="submit">Save Changes</button><p id="profile-message" class="form-message"></p></form></article><article class="panel compact-panel"><h2>Account Security</h2><p>Keep your account protected with a strong password.</p><label>New password<input id="new-password" type="password" minlength="4" placeholder="Enter new password"></label><button class="btn secondary" id="change-password">Update Password</button></article></div></section>
+    </main>
+  </div>
+  <div id="modal" class="modal" aria-hidden="true"><div class="modal-card"><button class="modal-close" aria-label="Close">×</button><h2 id="modal-title"></h2><form id="modal-form"></form></div></div>
+  <script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/admin.js"></script>
+</body>
+</html>
