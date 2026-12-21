@@ -1,5 +1,5 @@
 window.API = (() => {
-  const BASE_URL = 'http://localhost:9090/api';
+  const BASE_URL = 'https://scs-mms.onrender.com/api';
 
   async function request(path, options = {}) {
     const token = localStorage.getItem('token');
